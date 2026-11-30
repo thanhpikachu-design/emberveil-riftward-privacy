@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberveil Riftward</title>
+<link rel="canonical" href="https://thanhpikachu-design.github.io/emberveil-riftward-privacy/">
+<meta property="og:image" content="https://thanhpikachu-design.github.io/emberveil-riftward-privacy/assets/og_banner_1200x630.png">
+<meta name="description" content="Fast co-op battles for four explorers in a ruined fortress.">
+<link rel="icon" href="./assets/icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><a class="brand" href="./"><img src="./assets/icon.png" width="37" height="37" alt="">Emberveil Riftward</a>
+<select aria-label="Language"></select></header>
+<main>
+<section class="hero"><div class="content">
+<span class="kicker" data-copy="online">Online co-op</span>
+<h1>Emberveil Riftward</h1>
+<p data-copy="short">Fast co-op battles for four explorers in a ruined fortress.</p></div></section>
+<section class="below"><p data-copy="long">Enter a ruined fortress and seal the rift. Create a room, share the code and fight with up to four explorers. Block and heal as the Warden, cast frost as the Mystic or fire from range as the Strider. Learn the fight in solo practice. Free to play with no ads or account.</p></section>
+</main>
+<footer><a href="./privacy/" data-copy="privacy">Privacy</a><a href="mailto:thanhnm0001@gmail.com">thanhnm0001@gmail.com</a><a href="tel:+85252405972">+85252405972</a><span>LBUtilities</span></footer>
+<script src="./strings.js"></script>
+<script>const norm = value => value.toLowerCase().replaceAll('_','-');
+const tags = Object.keys(window.emberveil);
+const select = document.querySelector('select');
+function setLanguage(tag) {
+  const row = window.emberveil[tag];
+  document.documentElement.lang = tag;
+  document.documentElement.dir = tag === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-copy]').forEach(element => {
+    if (row[element.dataset.copy]) element.textContent = row[element.dataset.copy];
+  });
+  select.setAttribute('aria-label', row.language);
+  select.value = tag;
+}
+const requested = new URLSearchParams(location.search).get('lang');
+function supported(value) {
+  const key = norm(value);
+  if (/^zh-(hant|hk|mo|tw)(-|$)/.test(key)) return 'zh-TW';
+  if (key === 'zh' || key.startsWith('zh-')) return 'zh-CN';
+  if (key === 'tl' || key.startsWith('tl-')) return 'fil';
+  return tags.find(tag => norm(tag) === key) ||
+    tags.find(tag => norm(tag) === key.split('-')[0]);
+}
+for (const tag of tags) {
+  const label = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames([tag], {type:'language'}).of(tag) : tag;
+  const option = new Option(label, tag);
+  select.add(option);
+}
+setLanguage([requested, ...(navigator.languages || [navigator.language])]
+  .filter(Boolean).map(supported).find(Boolean) || 'en');
+select.addEventListener('change', () => setLanguage(select.value));</script>
+</body></html>

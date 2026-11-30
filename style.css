@@ -1,0 +1,20 @@
+:root { color-scheme: dark light; --ink:#f9e9cb; --muted:#b6c7bf; --gold:#f2bd75; --bg:#0f1c22; --card:#192a2e; --line:#46605b }
+* { box-sizing:border-box }
+body { margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif }
+a { color:var(--gold); text-underline-offset:.22em }
+header, footer, .below { max-width:74rem; margin:auto; padding:1.1rem clamp(1rem,4vw,3rem) }
+header { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap }
+.brand { display:flex;gap:.7rem;align-items:center;color:var(--ink);text-decoration:none;font-weight:750 }
+.brand img { border-radius:.45rem }
+select { color:var(--ink); background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.55rem;max-width:15rem }
+.hero { position:relative;isolation:isolate;min-height:clamp(28rem,62vw,42rem);display:grid;align-items:end;border-block:1px solid var(--line) }
+.hero::before { content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#0c1518 0%,#10202377 50%,#0d171c26 85%),url('assets/hero_showcase.webp') 63% 52%/cover }
+.content { width:min(74rem,100%);margin-inline:auto;padding:clamp(1.4rem,5vw,4rem);color:#faeddb }
+.content p { color:#d0d9d1;max-width:44rem }
+h1 { font:700 clamp(2.8rem,7vw,6.4rem)/1.02 Georgia,serif;margin:.4rem 0 1rem;overflow-wrap:anywhere }
+.kicker { color:#ffd48f;font-size:.78rem;font-weight:750;letter-spacing:.16em }
+.below { padding-block:2rem }
+.below h1 { font-size:clamp(2rem,6vw,3.7rem) }
+.below p { max-width:49rem;margin-block:1.15rem }
+footer { color:var(--muted);border-top:1px solid var(--line);display:flex; gap:1.2rem;flex-wrap:wrap;align-items:center }
+@media (prefers-color-scheme: light) { :root {--ink:#182a29;--muted:#405b56;--gold:#87430f;--bg:#f2ece0;--card:#fbf7ef;--line:#7f9487} }
